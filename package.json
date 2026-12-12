@@ -1,0 +1,164 @@
+{
+  "name": "nb-scratch",
+  "displayName": "NB Scratch Console",
+  "description": "Run selected code from a Jupyter notebook in the notebook's own kernel, with output in a side scratch console — nothing is written into the notebook.",
+  "author": {
+    "name": "Chengfei He"
+  },
+  "version": "0.1.0",
+  "publisher": "Chengfei-He",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yefee/vscode-nb-scratch.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Data Science"
+  ],
+  "keywords": [
+    "jupyter",
+    "notebook",
+    "ipynb",
+    "scratch",
+    "console",
+    "run selection",
+    "run line",
+    "interactive",
+    "kernel"
+  ],
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "extensionDependencies": [
+    "ms-toolsai.jupyter"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "nbScratch.runSelection",
+        "title": "Run Selection/Line in Scratch Console",
+        "category": "NB Scratch",
+        "icon": "$(play)"
+      },
+      {
+        "command": "nbScratch.runCell",
+        "title": "Run Cell in Scratch Console (don't save output)",
+        "category": "NB Scratch"
+      },
+      {
+        "command": "nbScratch.openConsole",
+        "title": "Open Scratch Console",
+        "category": "NB Scratch",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "nbScratch.clear",
+        "title": "Clear Scratch Console",
+        "category": "NB Scratch"
+      },
+      {
+        "command": "nbScratch.interrupt",
+        "title": "Interrupt Scratch Execution",
+        "category": "NB Scratch"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "nbScratch.runSelection",
+        "key": "shift+alt+enter",
+        "when": "editorTextFocus && notebookEditorFocused && notebookCellType == code"
+      },
+      {
+        "command": "nbScratch.runSelection",
+        "key": "shift+alt+enter",
+        "when": "editorTextFocus && !notebookEditorFocused && editorLangId == python && nbScratch.attached"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "nbScratch.runSelection",
+          "when": "resourceScheme == vscode-notebook-cell && notebookCellType == code",
+          "group": "0_nbScratch@1"
+        },
+        {
+          "command": "nbScratch.runCell",
+          "when": "resourceScheme == vscode-notebook-cell && notebookCellType == code",
+          "group": "0_nbScratch@2"
+        }
+      ],
+      "notebook/toolbar": [
+        {
+          "command": "nbScratch.openConsole",
+          "when": "notebookType == jupyter-notebook",
+          "group": "navigation/execute@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "nbScratch.runSelection",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "nbScratch.runCell",
+          "when": "resourceScheme == vscode-notebook-cell"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NB Scratch",
+      "properties": {
+        "nbScratch.advanceCursorAfterLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "After running the current line (no selection), move the cursor to the next non-empty line, like RStudio."
+        },
+        "nbScratch.panelLocation": {
+          "type": "string",
+          "enum": [
+            "beside",
+            "active"
+          ],
+          "default": "beside",
+          "description": "Where to open the scratch console: beside the notebook, or in the active editor group."
+        },
+        "nbScratch.maxHistoryEntries": {
+          "type": "number",
+          "default": 200,
+          "description": "Maximum number of entries kept in the scratch console before old ones are dropped."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "publish:vsce": "vsce publish",
+    "publish:ovsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/jupyter-extension": "^1.1.1",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0",
+    "typescript": "^7.0.2"
+  },
+  "icon": "images/icon.png",
+  "bugs": {
+    "url": "https://github.com/yefee/vscode-nb-scratch/issues"
+  },
+  "homepage": "https://github.com/yefee/vscode-nb-scratch#readme",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  }
+}

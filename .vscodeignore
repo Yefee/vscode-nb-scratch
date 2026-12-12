@@ -1,0 +1,9 @@
+.github/**
+.vscode/**
+src/**
+node_modules/**
+images/screenshot.png
+tsconfig.json
+**/*.map
+*.vsix
+.gitignore

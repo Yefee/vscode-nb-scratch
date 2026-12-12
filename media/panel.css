@@ -1,0 +1,157 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    color: var(--vscode-foreground);
+    background: var(--vscode-editor-background);
+}
+pre, textarea, kbd {
+    font-family: var(--vscode-editor-font-family, monospace);
+    font-size: var(--vscode-editor-font-size, 13px);
+}
+
+/* ---------- header ---------- */
+#bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-bottom: 1px solid var(--vscode-panel-border, rgba(128,128,128,.3));
+    background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+    flex: none;
+    min-height: 26px;
+}
+#nbname { font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#status { opacity: .7; font-size: .9em; }
+.spacer { flex: 1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--vscode-disabledForeground, #888); flex: none; }
+.dot.idle { background: var(--vscode-testing-iconPassed, #3fb950); }
+.dot.busy, .dot.starting, .dot.restarting, .dot.autorestarting { background: var(--vscode-editorWarning-foreground, #d29922); }
+.dot.dead, .dot.no-kernel { background: var(--vscode-errorForeground, #f85149); }
+button {
+    font-family: inherit;
+    font-size: .9em;
+    color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+    background: var(--vscode-button-secondaryBackground, transparent);
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 3px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+button:hover { background: var(--vscode-button-secondaryHoverBackground, rgba(128,128,128,.2)); }
+
+/* ---------- log ---------- */
+#log {
+    flex: 1;
+    overflow: auto;
+    padding: 6px 10px 12px;
+}
+.hint, .notice {
+    opacity: .7;
+    padding: 8px 2px;
+    line-height: 1.5;
+}
+kbd {
+    border: 1px solid var(--vscode-widget-border, rgba(128,128,128,.5));
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: .9em;
+}
+.entry {
+    border-left: 2px solid var(--vscode-textLink-foreground, #3794ff);
+    padding: 2px 0 2px 8px;
+    margin: 8px 0;
+}
+.entry.running { border-left-color: var(--vscode-editorWarning-foreground, #d29922); }
+.entry.error { border-left-color: var(--vscode-errorForeground, #f85149); }
+.entry.cancelled { border-left-color: var(--vscode-disabledForeground, #888); }
+pre {
+    margin: 2px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+pre.code {
+    color: var(--vscode-textPreformat-foreground, var(--vscode-foreground));
+    background: var(--vscode-textCodeBlock-background, rgba(128,128,128,.1));
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    max-height: 12em;
+    overflow: auto;
+}
+pre.code::before { content: '› '; opacity: .5; }
+.out > * { margin-top: 4px; }
+pre.stream.stderr { color: var(--vscode-editorWarning-foreground, #d29922); }
+pre.error {
+    white-space: pre;
+    overflow-x: auto;
+    color: var(--vscode-foreground);
+    background: var(--vscode-inputValidation-errorBackground, rgba(248,81,73,.1));
+    padding: 4px 6px;
+    border-radius: 3px;
+}
+.image img { max-width: 100%; height: auto; background: #fff; }
+.html { overflow-x: auto; }
+.html table { border-collapse: collapse; font-size: .92em; }
+.html th, .html td { padding: 2px 8px; border-bottom: 1px solid var(--vscode-panel-border, rgba(128,128,128,.3)); text-align: right; }
+.html thead th { border-bottom-width: 2px; }
+.html tbody tr:hover { background: var(--vscode-list-hoverBackground, rgba(128,128,128,.1)); }
+.cancelled-note { opacity: .6; font-style: italic; font-size: .9em; }
+
+/* ---------- input ---------- */
+#inputbar {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--vscode-panel-border, rgba(128,128,128,.3));
+    background: var(--vscode-input-background);
+}
+.prompt { font-family: var(--vscode-editor-font-family, monospace); opacity: .6; line-height: 20px; }
+#input {
+    flex: 1;
+    resize: none;
+    border: none;
+    outline: none;
+    color: var(--vscode-input-foreground);
+    background: transparent;
+    line-height: 20px;
+    padding: 0;
+    min-height: 20px;
+}
+
+/* ---------- ANSI colours (mapped to the VS Code terminal palette) ---------- */
+.ansi-bold { font-weight: bold; }
+.ansi-italic { font-style: italic; }
+.ansi-underline { text-decoration: underline; }
+.ansi-fg-black { color: var(--vscode-terminal-ansiBlack); }
+.ansi-fg-red { color: var(--vscode-terminal-ansiRed); }
+.ansi-fg-green { color: var(--vscode-terminal-ansiGreen); }
+.ansi-fg-yellow { color: var(--vscode-terminal-ansiYellow); }
+.ansi-fg-blue { color: var(--vscode-terminal-ansiBlue); }
+.ansi-fg-magenta { color: var(--vscode-terminal-ansiMagenta); }
+.ansi-fg-cyan { color: var(--vscode-terminal-ansiCyan); }
+.ansi-fg-white { color: var(--vscode-terminal-ansiWhite); }
+.ansi-fg-bright-black { color: var(--vscode-terminal-ansiBrightBlack); }
+.ansi-fg-bright-red { color: var(--vscode-terminal-ansiBrightRed); }
+.ansi-fg-bright-green { color: var(--vscode-terminal-ansiBrightGreen); }
+.ansi-fg-bright-yellow { color: var(--vscode-terminal-ansiBrightYellow); }
+.ansi-fg-bright-blue { color: var(--vscode-terminal-ansiBrightBlue); }
+.ansi-fg-bright-magenta { color: var(--vscode-terminal-ansiBrightMagenta); }
+.ansi-fg-bright-cyan { color: var(--vscode-terminal-ansiBrightCyan); }
+.ansi-fg-bright-white { color: var(--vscode-terminal-ansiBrightWhite); }
+.ansi-bg-black { background: var(--vscode-terminal-ansiBlack); }
+.ansi-bg-red { background: var(--vscode-terminal-ansiRed); }
+.ansi-bg-green { background: var(--vscode-terminal-ansiGreen); }
+.ansi-bg-yellow { background: var(--vscode-terminal-ansiYellow); }
+.ansi-bg-blue { background: var(--vscode-terminal-ansiBlue); }
+.ansi-bg-magenta { background: var(--vscode-terminal-ansiMagenta); }
+.ansi-bg-cyan { background: var(--vscode-terminal-ansiCyan); }
+.ansi-bg-white { background: var(--vscode-terminal-ansiWhite); }
