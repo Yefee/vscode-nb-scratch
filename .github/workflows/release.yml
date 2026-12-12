@@ -22,12 +22,16 @@ jobs:
           PKG="v$(node -p "require('./package.json').version")"
           if [ "$PKG" != "${GITHUB_REF_NAME}" ]; then echo "Tag ${GITHUB_REF_NAME} != package.json $PKG"; exit 1; fi
       - run: npx vsce package
+      # Optional: only runs if a VSCE_PAT secret exists. Otherwise upload the .vsix from the GitHub release
+      # at https://marketplace.visualstudio.com/manage
       - name: Publish to VS Code Marketplace
         if: ${{ env.VSCE_PAT != '' }}
         run: npx vsce publish --packagePath *.vsix
       - name: Publish to Open VSX
         if: ${{ env.OVSX_PAT != '' }}
-        run: npx ovsx publish *.vsix -p "$OVSX_PAT"
+        run: |
+          npx ovsx create-namespace Chengfei-He -p "$OVSX_PAT" || true
+          npx ovsx publish *.vsix -p "$OVSX_PAT"
       - name: GitHub release
         uses: softprops/action-gh-release@v2
         with:
