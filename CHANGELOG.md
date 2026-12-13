@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- New logo.
+- README: real screenshot from VS Code.
+
 ## 0.1.0
 
 - Initial release.
