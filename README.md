@@ -7,7 +7,7 @@ Use it to check a variable, peek at a DataFrame or xarray Dataset, make a throwa
 the console in JupyterLab or RStudio. This addresses
 [microsoft/vscode-jupyter#4573](https://github.com/microsoft/vscode-jupyter/issues/4573).
 
-![Scratch console](images/screenshot.png)
+![NB Scratch: a notebook on the left, the Scratch console on the right showing output from code run in the same kernel](images/screenshot.png)
 
 ## Features
 
